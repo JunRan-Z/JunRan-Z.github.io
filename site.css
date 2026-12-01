@@ -113,37 +113,71 @@ footer .wrap { padding-block: 26px }
   .bar .me { display: none }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+/* headings and figures in a geometric face; each project carries its own accent and tint */
+:root { --head: "Outfit", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; --tint: #e7edf8 }
+h1, h2, h3, .kpi dd, .bar .me { font-family: var(--head); font-weight: 600 }
+.bar { background: var(--paper) }
 
-/* multi-page additions */
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 36px; padding-bottom: clamp(48px, 6vw, 84px) }
-.card { color: var(--ink); text-decoration: none; display: grid; gap: 16px; align-content: start }
-.card.wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 36px; align-items: center }
-.card figure { background: var(--sheet); border: 1px solid var(--line); padding: 22px; transition: border-color .2s, background .2s }
-.card:hover figure { border-color: var(--blue); background: var(--mark) }
-.card svg { display: block; width: 100%; height: auto; max-height: 300px }
-.card h2 { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.28 } .card.wide h2 { font-size: clamp(23px, 2.3vw, 31px); line-height: 1.2 }
-.card p { color: var(--soft); margin-top: 6px } .card .tech { font-size: 14px; margin-top: 8px }
-.card .go { color: var(--blue); font-weight: 500; margin-top: 10px } .card:hover .go { text-decoration: underline; text-underline-offset: .22em }
-.card svg text { font: 400 14px var(--text); fill: var(--soft); font-variant-numeric: tabular-nums } .card svg .v { font-weight: 600; font-size: 17px; fill: var(--ink) }
-.card.wide svg text { font-size: 16px }
-.card svg .ax { stroke: var(--line); stroke-width: 1.5 } .card svg .ln { stroke: var(--blue); stroke-width: 3 } .card svg .ga { stroke: var(--soft); stroke-width: 2; opacity: .6 }
-.card svg .f { fill: var(--blue) } .card svg .g { fill: var(--soft); opacity: .38 } .card svg .o { fill: var(--sheet); stroke: var(--soft); stroke-width: 2.5 }
-.hero.home { padding-block: clamp(44px, 5.4vw, 76px) clamp(34px, 4vw, 54px) }
-.hero .sum a { color: var(--blue) }
-.phead { padding-block: clamp(34px, 4.4vw, 60px) 0 }
-.crumb { font-size: 15px; margin-bottom: 18px }
-.phead h1 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.02em }
-.phead .tech { color: var(--soft); margin-top: 8px }
-.duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 64px; align-items: start; padding-bottom: clamp(34px, 4.4vw, 60px) }
-.duo .story { max-width: 66ch; gap: 22px } .duo .story h4, .duo .story h2 { font-size: 17px; color: var(--blue); margin-bottom: 3px }
-.duo .meta { color: var(--soft); font-size: 14px; margin-top: 14px }
-.block { border-top: 1px solid var(--line); padding-block: clamp(32px, 4vw, 54px) }
-.block > h2 { font-size: 20px }
-.block > p { color: var(--soft); max-width: 74ch; margin: 6px 0 20px }
-.block ul { padding-left: 18px; display: grid; gap: 7px; max-width: 78ch; margin-top: 14px } .block li::marker { color: var(--blue) }
+/* charts */
+svg.ch { display: block; width: 100%; height: auto; overflow: visible }
+svg.ch text { font-family: var(--text); fill: var(--soft); font-variant-numeric: tabular-nums }
+svg.ch .v { fill: var(--ink) }
+svg.ch .f { fill: var(--blue) } svg.ch .h { fill: var(--blue); fill-opacity: .42 } svg.ch .g { fill: #bcc3cf }
+svg.ch .o { fill: var(--paper); stroke: #5b6475 } svg.ch .ln { stroke: var(--blue) } svg.ch .la { stroke: var(--blue); stroke-opacity: .42 } svg.ch .p { fill: var(--tint) }
+.figscroll { overflow-x: auto }
+
+/* home */
+.hero.home { padding-block: clamp(56px, 7vw, 112px) clamp(44px, 5.5vw, 84px) }
+.hero.home h1 { font-size: clamp(50px, 8vw, 118px); line-height: .96; letter-spacing: -.035em }
+.hero.home .role { font-family: var(--head); font-size: clamp(20px, 2vw, 28px); color: var(--ink); margin-top: 22px }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 76px) clamp(24px, 3vw, 44px); padding-bottom: clamp(60px, 7vw, 110px) }
+.card { color: var(--ink); text-decoration: none; display: grid; gap: 20px; align-content: start }
+.card.wide { grid-column: 1 / -1 }
+.card figure { background: var(--tint); padding: clamp(18px, 2.2vw, 34px); overflow: hidden; display: grid; align-items: center; min-height: clamp(230px, 24vw, 350px) }
+.card.wide figure { min-height: clamp(240px, 30vw, 440px) }
+.card svg.ch { max-width: 620px; margin-inline: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1) }
+.card.wide svg.ch { max-width: 760px }
+.card:hover svg.ch { transform: scale(1.025) }
+.card .cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 28px; align-items: baseline }
+.card h2 { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.16; letter-spacing: -.015em }
+.card .go { color: var(--blue); font-weight: 500 } .card:hover .go { text-decoration: underline; text-underline-offset: .22em }
+.card p { color: var(--soft); max-width: 60ch; grid-column: 1 / -1 }
+
+/* project page */
+.band-top { background: var(--tint) }
+.band-top .wrap { padding-block: clamp(30px, 3.4vw, 50px) clamp(48px, 6vw, 92px) }
+.crumb { font-size: 15px; margin-bottom: clamp(30px, 4.6vw, 70px) }
+.band-top h1 { font-size: clamp(38px, 6vw, 86px); line-height: 1; letter-spacing: -.03em; max-width: 15ch; color: var(--blue) }
+.band-top .leadline { font-family: var(--head); font-size: clamp(20px, 2.1vw, 29px); line-height: 1.32; max-width: 38ch; margin-top: 28px; font-weight: 400; text-wrap: balance }
+.band-top .tech { color: var(--soft); margin-top: 18px }
+.page .kpi { background: none; margin-block: 0; border-bottom: 1px solid var(--line) }
+.page .kpi div { padding: 34px 28px 34px 0 } .page .kpi div + div { padding-left: 28px }
+.page .kpi dd { font-size: clamp(30px, 3.5vw, 50px); letter-spacing: -.025em; line-height: 1.08; color: var(--blue) }
+.page .kpi dt { font-size: 15px; max-width: 30ch }
+.brief { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 96px); padding-block: clamp(44px, 5.4vw, 84px) }
+.brief h2, .sechead { font-size: clamp(24px, 2.3vw, 33px); letter-spacing: -.018em; line-height: 1.15; margin-bottom: 14px }
+.brief p { max-width: 60ch } .brief p + p { margin-top: 12px }
+.brief ol { margin: 0; padding-left: 22px; display: grid; gap: 9px } .brief li::marker { color: var(--blue); font-weight: 600 }
+.find { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 26px clamp(32px, 5vw, 84px); align-items: center; padding-block: clamp(38px, 4.4vw, 68px); border-top: 1px solid var(--line) }
+.find > * { min-width: 0 }
+.find:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) } .find:nth-of-type(even) .say { order: 2 }
+.find h3 { font-size: clamp(22px, 2vw, 29px); line-height: 1.18; letter-spacing: -.014em; margin-bottom: 12px }
+.find p { max-width: 48ch }
+.find figure { margin: 0 } .find figcaption { color: var(--soft); font-size: 14px; margin-top: 16px; max-width: 70ch }
+.block { border-top: 1px solid var(--line); padding-block: clamp(44px, 5.4vw, 80px) }
+.block > p { color: var(--soft); max-width: 74ch; margin-bottom: 22px }
+.block ul { padding-left: 18px; display: grid; gap: 8px; max-width: 78ch } .block li::marker { color: var(--blue) }
 .block .pane { height: 600px }
-.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; border-top: 1px solid var(--line); padding-block: 30px 60px }
-.pager a { text-decoration: none; display: grid; gap: 2px } .pager a:hover { text-decoration: underline } .pager small { color: var(--soft); font-size: 14px }
-.pager a + a { text-align: right; margin-left: auto }
-@media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr) } .block .pane { height: 420px } }
-@media (max-width: 760px) { .cards, .card.wide { grid-template-columns: minmax(0, 1fr) } }
+.run { font: 400 14px/1.8 var(--mono); background: var(--sheet); border: 1px solid var(--line); padding: 16px 20px; margin: 0; overflow-x: auto }
+.pager { background: var(--tint) }
+.pager .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; padding-block: clamp(34px, 4vw, 60px) }
+.pager a { text-decoration: none; display: grid; gap: 4px; font-family: var(--head); font-size: clamp(19px, 2vw, 28px); line-height: 1.2; font-weight: 600 } .pager a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px }
+.pager small { font: 400 14px/1.4 var(--text); color: var(--soft) } .pager a + a { text-align: right }
+.phead { padding-block: clamp(40px, 5vw, 76px) 36px } .phead h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -.03em }
+@media (max-width: 900px) {
+  .cards, .brief, .find, .find:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) }
+  .find:nth-of-type(even) .say { order: 0 }
+  .block .pane { height: 420px }
+}
+@media (max-width: 560px) { svg.ch text { font-size: 16px } .page .kpi div, .page .kpi div + div { padding: 18px 0 } .card .cap { grid-template-columns: minmax(0, 1fr) } .card .go { grid-row: 3 } }
+@media (prefers-reduced-motion: reduce) { .card svg.ch { transition: none } .card:hover svg.ch { transform: none } }
