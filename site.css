@@ -1,0 +1,149 @@
+/* Layout: a résumé grid. Section names in a narrow left column, content on the right; each project shares one structure and ends in its source code. */
+:root {
+  --paper: #ffffff; --sheet: #f5f7fa; --ink: #14203a; --soft: #566178; --line: #d9dfe8; --blue: #1c4f94; --mark: #e1eaf7;
+  --c-key: #1c4f94; --c-str: #2a6a4e; --c-com: #7b8598; --c-num: #93500f; --c-fn: #5a3a94;
+  --text: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10151f; --sheet: #171e2b; --ink: #e9edf5; --soft: #9aa6bb; --line: #2c3647; --blue: #8db6f2; --mark: #20324f;
+  --c-key: #8db6f2; --c-str: #8fcfae; --c-com: #8490a6; --c-num: #e2ae78; --c-fn: #c5adf5; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #10151f; --sheet: #171e2b; --ink: #e9edf5; --soft: #9aa6bb; --line: #2c3647; --blue: #8db6f2; --mark: #20324f;
+  --c-key: #8db6f2; --c-str: #8fcfae; --c-com: #8490a6; --c-num: #e2ae78; --c-fn: #c5adf5; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 84px }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.62 var(--text); -webkit-font-smoothing: antialiased }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--paper); z-index: 10 }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(clamp(16px, 4vw, 48px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 4vw, 48px), env(safe-area-inset-right, 0px)) }
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0 }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .22em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--paper); border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; padding-block: 15px; font-size: 15px }
+.bar a { color: var(--ink); text-decoration: none }
+.bar a:hover { color: var(--blue) }
+.bar .me { font-weight: 600 }
+.bar div div { display: flex; flex-wrap: wrap; gap: 4px 24px }
+
+.hero { padding-block: clamp(52px, 7vw, 100px) clamp(44px, 6vw, 84px) }
+.hero h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.025em }
+.hero .role { font-size: clamp(18px, 1.7vw, 22px); color: var(--blue); font-weight: 500; margin-top: 12px }
+.hero .sum { font-size: clamp(17px, 1.45vw, 19px); max-width: 66ch; margin-top: 22px; color: var(--soft) }
+
+.sec { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px 56px; padding-block: clamp(36px, 4.4vw, 60px); border-top: 1px solid var(--line) }
+.sec > h2 { font-size: 20px; line-height: 1.3 }
+.stack { display: grid; gap: 30px }
+.item { display: grid; gap: 6px; max-width: 78ch }
+.item .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; align-items: baseline }
+.item h3 { font-size: 18px; line-height: 1.35 }
+.item .when { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums }
+.item .org { color: var(--soft) }
+.item ul { padding-left: 18px; display: grid; gap: 5px; margin-top: 4px }
+.item li::marker { color: var(--blue) }
+.skills { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 24px; max-width: 78ch }
+.skills dt { font-weight: 500 } .skills dd { color: var(--soft) }
+
+.work { border-top: 1px solid var(--line); padding-top: clamp(36px, 4.4vw, 60px) }
+.work > h2 { font-size: 20px; line-height: 1.3 }
+.work > p { color: var(--soft); max-width: 70ch; margin-top: 6px }
+.proj { padding-block: clamp(38px, 4.6vw, 64px) }
+.proj + .proj { border-top: 1px solid var(--line) }
+.proj h3 { font-size: clamp(23px, 2.1vw, 29px); line-height: 1.22; letter-spacing: -.012em }
+.proj .tech { color: var(--soft); margin-top: 5px }
+.kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 24px 30px; background: var(--sheet) }
+.kpi div { display: grid; gap: 3px; align-content: start; padding: 18px 22px }
+.kpi div + div { border-left: 1px solid var(--line) }
+.kpi dd { order: -1; font-size: clamp(23px, 2.1vw, 29px); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.01em }
+.kpi dt { color: var(--soft); font-size: 14px; line-height: 1.42 }
+.body { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 48px; align-items: start }
+.body > * { min-width: 0 }
+.story { display: grid; gap: 16px }
+.story h4 { font-size: 15px; color: var(--blue); margin-bottom: 2px }
+.story .meta { color: var(--soft); font-size: 14px }
+
+.chart { font-size: 14px; margin-top: 4px }
+.chart figcaption { font-weight: 500; margin-bottom: 12px }
+.row { display: grid; gap: 2px; margin-bottom: 9px }
+.track { position: relative; height: 16px }
+.track::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--line) }
+.track i { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--paper); border: 2px solid var(--soft) }
+.track i.b { background: var(--blue); border-color: var(--blue) }
+.track b { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--blue) }
+.ticks { position: relative; height: 20px; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums }
+.ticks span { position: absolute; transform: translateX(-50%) }
+.ticks span:first-child { transform: none } .ticks span:last-child { transform: translateX(-100%) }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; color: var(--soft) }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--soft); margin-right: 7px }
+.key i.b { background: var(--blue); border-color: var(--blue) }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums }
+th { font-weight: 500; text-align: left; color: var(--soft); font-size: 14px }
+th, td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top }
+td:not(:first-child), th:not(:first-child) { text-align: right; padding: 7px 0 7px 12px }
+table.words td, table.words th { text-align: left !important }
+
+.code { background: var(--sheet); border: 1px solid var(--line) }
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); font: 400 13px/1 var(--mono) }
+.tabs button { appearance: none; border: 0; background: none; color: var(--soft); font: inherit; padding: 14px 15px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px }
+.tabs button:hover { color: var(--ink) }
+.tabs [aria-selected="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--blue) }
+.tabs .copy { margin-left: auto; font-family: var(--text) }
+.pane { height: 480px; overflow: auto; position: relative }
+.pane:focus-visible { outline-offset: -2px }
+.grid { position: relative; display: grid; grid-template-columns: auto 1fr; width: max-content; min-width: 100%; padding-block: 16px; font: 400 13px/21px var(--mono); tab-size: 4 }
+.grid pre { margin: 0; font: inherit }
+.nums { color: var(--c-com); text-align: right; padding: 0 14px 0 16px; user-select: none; position: sticky; left: 0; background: var(--sheet); z-index: 1 }
+.src { padding-right: 24px; position: relative }
+.band { position: absolute; left: 0; right: 0; background: var(--mark) }
+.src .k, .src .kn, .src .ow, .src .kc { color: var(--c-key) } .src .nf, .src .nc { color: var(--c-fn); font-weight: 500 } .src .nd { color: var(--c-fn) }
+.src .s, .src .s1, .src .s2, .src .sa, .src .si { color: var(--c-str) } .src .c1, .src .sd { color: var(--c-com) }
+.src .mi, .src .mf { color: var(--c-num) }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 14px }
+footer .wrap { padding-block: 26px }
+
+@media (max-width: 900px) {
+  .sec, .body { grid-template-columns: minmax(0, 1fr) }
+  .pane { height: 380px }
+  .tabs button { padding: 13px 11px }
+}
+@media (max-width: 560px) {
+  .kpi { grid-template-columns: minmax(0, 1fr) }
+  .kpi div { padding: 13px 16px }
+  .kpi div + div { border-left: 0; border-top: 1px solid var(--line) }
+  .skills { grid-template-columns: minmax(0, 1fr); gap: 0 } .skills dd { margin-bottom: 12px }
+  .bar .me { display: none }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+/* multi-page additions */
+.list { display: grid; margin-top: 26px }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 40px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none }
+.list a:last-child { border-bottom: 1px solid var(--line) }
+.list b { font-size: clamp(19px, 1.6vw, 22px); font-weight: 600; line-height: 1.3 }
+.list span { color: var(--soft); grid-column: 1; max-width: 68ch }
+.list i { font-style: normal; color: var(--blue); grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; font-weight: 500 }
+.list a:hover b { color: var(--blue) } .list a:hover i { text-decoration: underline; text-underline-offset: .22em }
+.projects { border-top: 1px solid var(--line); padding-block: clamp(36px, 4.4vw, 60px) }
+.projects > h2 { font-size: 20px }
+.projects > p { color: var(--soft); max-width: 70ch; margin-top: 6px }
+.phead { padding-block: clamp(34px, 4.4vw, 60px) 0 }
+.crumb { font-size: 15px; margin-bottom: 18px }
+.phead h1 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.02em }
+.phead .tech { color: var(--soft); margin-top: 8px }
+.duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 64px; align-items: start; padding-bottom: clamp(34px, 4.4vw, 60px) }
+.duo .story { max-width: 66ch; gap: 22px } .duo .story h4, .duo .story h2 { font-size: 17px; color: var(--blue); margin-bottom: 3px }
+.duo .meta { color: var(--soft); font-size: 14px; margin-top: 14px }
+.block { border-top: 1px solid var(--line); padding-block: clamp(32px, 4vw, 54px) }
+.block > h2 { font-size: 20px }
+.block > p { color: var(--soft); max-width: 74ch; margin: 6px 0 20px }
+.block ul { padding-left: 18px; display: grid; gap: 7px; max-width: 78ch; margin-top: 14px } .block li::marker { color: var(--blue) }
+.block .pane { height: 600px }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; border-top: 1px solid var(--line); padding-block: 30px 60px }
+.pager a { text-decoration: none; display: grid; gap: 2px } .pager a:hover { text-decoration: underline } .pager small { color: var(--soft); font-size: 14px }
+.pager a + a { text-align: right; margin-left: auto }
+@media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr) } .block .pane { height: 420px } }
+@media (max-width: 560px) { .list a { grid-template-columns: minmax(0, 1fr) } .list i { grid-column: 1; grid-row: auto } }
