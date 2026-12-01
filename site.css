@@ -123,7 +123,7 @@ svg.ch { display: block; width: 100%; height: auto; overflow: visible }
 svg.ch text { font-family: var(--text); fill: var(--soft); font-variant-numeric: tabular-nums }
 svg.ch .v { fill: var(--ink) }
 svg.ch .f { fill: var(--blue) } svg.ch .h { fill: var(--blue); fill-opacity: .42 } svg.ch .g { fill: #bcc3cf }
-svg.ch .o { fill: var(--paper); stroke: #5b6475 } svg.ch .ln { stroke: var(--blue) } svg.ch .la { stroke: var(--blue); stroke-opacity: .42 } svg.ch .p { fill: var(--tint) }
+svg.ch .o { fill: var(--paper); stroke: #5b6475 } svg.ch .ln { stroke: var(--blue) } svg.ch .la { stroke: var(--blue); stroke-opacity: .42 } svg.ch .p { fill: var(--tint) } svg.ch .s { fill: var(--blue); fill-opacity: .09 }
 .figscroll { overflow-x: auto }
 
 /* home */
