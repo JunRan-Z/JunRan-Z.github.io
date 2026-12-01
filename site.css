@@ -1,16 +1,11 @@
 /* Layout: a résumé grid. Section names in a narrow left column, content on the right; each project shares one structure and ends in its source code. */
 :root {
+  color-scheme: light;
   --paper: #ffffff; --sheet: #f5f7fa; --ink: #14203a; --soft: #566178; --line: #d9dfe8; --blue: #1c4f94; --mark: #e1eaf7;
   --c-key: #1c4f94; --c-str: #2a6a4e; --c-com: #7b8598; --c-num: #93500f; --c-fn: #5a3a94;
   --text: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #10151f; --sheet: #171e2b; --ink: #e9edf5; --soft: #9aa6bb; --line: #2c3647; --blue: #8db6f2; --mark: #20324f;
-  --c-key: #8db6f2; --c-str: #8fcfae; --c-com: #8490a6; --c-num: #e2ae78; --c-fn: #c5adf5; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #10151f; --sheet: #171e2b; --ink: #e9edf5; --soft: #9aa6bb; --line: #2c3647; --blue: #8db6f2; --mark: #20324f;
-  --c-key: #8db6f2; --c-str: #8fcfae; --c-com: #8490a6; --c-num: #e2ae78; --c-fn: #c5adf5; color-scheme: dark }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 84px }
 body { background: var(--paper); color: var(--ink); font: 400 16px/1.62 var(--text); -webkit-font-smoothing: antialiased }
